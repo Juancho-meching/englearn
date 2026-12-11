@@ -120,16 +120,45 @@ export const sheetHead = (title, sub = "") => `
   </div>`;
 
 // ── Voz: pronunciación (TTS) ──
+// Prefiere las voces Premium/Enhanced del iPhone (se descargan gratis en Ajustes).
+// Evita las voces de novedad de Apple y la "Samantha" compacta, que suenan robóticas.
 let speakingKey = null;
-function pickVoice() {
-  const voices = window.speechSynthesis?.getVoices?.() || [];
-  return (
-    voices.find((v) => v.lang === "en-US" && /samantha|natural|premium|enhanced|google/i.test(v.name)) ||
-    voices.find((v) => v.lang === "en-US") ||
-    voices.find((v) => v.lang?.startsWith("en"))
-  );
+let voicePref = "";
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|grandma|grandpa|eddy|flo\b|reed|rocko|sandy|shelley|hysterical|deranged|pipe organ/i;
+const NICE = /\b(ava|zoe|evan|nathan|joelle|noelle|tom|allison|susan|serena|daniel|karen|moira|tessa|aaron|nicky)\b/i;
+const ACCENT = { "en-US": "US", "en-GB": "UK", "en-AU": "Australia", "en-IE": "Ireland", "en-ZA": "South Africa", "en-IN": "India", "en-CA": "Canada" };
+
+export function voiceQuality(v) {
+  const id = `${v.name} ${v.voiceURI}`;
+  if (NOVELTY.test(id)) return -10;
+  if (/premium/i.test(id)) return 4;
+  if (/enhanced|neural|natural/i.test(id)) return 3;
+  if (/google|microsoft/i.test(id)) return 2;
+  if (NICE.test(v.name) && !/compact/i.test(id)) return 1;
+  return 0;
 }
-window.speechSynthesis?.addEventListener?.("voiceschanged", pickVoice);
+export function voiceLabel(v) {
+  const q = voiceQuality(v);
+  const tier = q >= 4 ? " · Premium" : q === 3 ? " · Enhanced" : "";
+  const name = v.name.replace(/\s*\((premium|enhanced|mejorada|premium)\)/i, "");
+  return `${name}${tier} · ${ACCENT[v.lang?.replace("_", "-")] || v.lang}`;
+}
+export function englishVoices() {
+  const voices = window.speechSynthesis?.getVoices?.() || [];
+  return voices
+    .filter((v) => /^en[-_]/i.test(v.lang || "") && voiceQuality(v) > -10)
+    .sort((a, b) => voiceQuality(b) - voiceQuality(a) || (b.lang === "en-US") - (a.lang === "en-US") || a.name.localeCompare(b.name));
+}
+export function setVoicePref(uri) {
+  voicePref = uri || "";
+}
+export function onVoicesReady(fn) {
+  window.speechSynthesis?.addEventListener?.("voiceschanged", fn);
+}
+function pickVoice() {
+  const list = englishVoices();
+  return (voicePref && list.find((v) => v.voiceURI === voicePref)) || list[0];
+}
 
 export function speak(text, key = text, rate = 0.92) {
   if (!("speechSynthesis" in window)) return toast("This browser can't read text aloud.");
@@ -142,9 +171,9 @@ export function speak(text, key = text, rate = 0.92) {
   }
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = rate;
   const v = pickVoice();
+  u.lang = v?.lang || "en-US";
+  u.rate = rate;
   if (v) u.voice = v;
   u.onend = u.onerror = () => {
     if (speakingKey === key) speakingKey = null;

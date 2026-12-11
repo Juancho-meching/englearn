@@ -18,6 +18,11 @@ import {
   sheetHead,
   speak,
   stopSpeaking,
+  englishVoices,
+  voiceLabel,
+  voiceQuality,
+  setVoicePref,
+  onVoicesReady,
   toggleDictation,
   copyText,
   markup,
@@ -32,6 +37,7 @@ const actionbar = $("#actionbar");
 const gameRoot = $("#game-root");
 
 let state = S.load();
+setVoicePref(state.settings.voice);
 let view = "today";
 let onboardStep = 0;
 let vaultMode = "review";
@@ -1525,6 +1531,27 @@ function aiGroup() {
     <p class="group-foot">Your key is stored only on this phone and is sent only to Anthropic. Never paste it into a file in your repository. Create it at console.anthropic.com and set a monthly spending limit. Opus gives the best quality; Haiku is the cheapest.</p>`;
 }
 
+// ── Voz ──
+function voiceOptions(current) {
+  const list = englishVoices();
+  if (!list.length) return `<option value="">Default voice</option>`;
+  return [`<option value="" ${!current ? "selected" : ""}>Best available (${esc(voiceLabel(list[0]))})</option>`]
+    .concat(list.map((v) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === current ? "selected" : ""}>${esc(voiceLabel(v))}</option>`))
+    .join("");
+}
+function voiceFoot() {
+  const best = englishVoices()[0];
+  const good = best && voiceQuality(best) >= 3;
+  const how = "On your iPhone: Settings → Accessibility → Spoken Content → Voices → English → download <b>Ava (Premium)</b>, Zoe, Evan or Nathan. It's free and works offline. Then reopen EngLearn and pick it here.";
+  return good ? `Natural voice ready. Want another one? ${how}` : `<b>Tip for a natural voice:</b> ${how}`;
+}
+onVoicesReady(() => {
+  const sel = document.getElementById("voice-select");
+  if (sel) sel.innerHTML = voiceOptions(state.settings.voice);
+  const foot = document.getElementById("voice-foot");
+  if (foot) foot.innerHTML = voiceFoot();
+});
+
 function renderSettings() {
   renderTopbar();
   const s = state.settings;
@@ -1538,6 +1565,14 @@ function renderSettings() {
       <div class="cell has-icon"><span class="cell-icon ic-blue">${I.text}</span><span style="flex:1">Text size</span>${seg("set-size", s.textSize || "m", [["m", "Normal"], ["l", "Large"]])}</div>
     </div>
     <p class="group-foot">EngLearn always uses its own dark theme.</p>
+
+    <p class="group-label">Voice</p>
+    <div class="group">
+      <label class="cell has-icon"><span class="cell-icon ic-pink">${I.speaker}</span><span>Reading voice</span>
+        <select id="voice-select" data-bind="settings.voice">${voiceOptions(s.voice)}</select></label>
+      <button class="cell has-icon" data-action="test-voice" style="width:100%;text-align:left"><span class="cell-icon ic-green">${I.speaker}</span><span style="flex:1">Test the voice</span></button>
+    </div>
+    <p class="group-foot" id="voice-foot">${voiceFoot()}</p>
 
     <p class="group-label">AI mode <span class="tag ${s.apiKey ? "on" : ""}" style="margin-left:6px">${s.apiKey ? "On" : "Off"}</span></p>
     ${aiGroup()}
@@ -1566,6 +1601,7 @@ function bindField(el) {
   if (key === "interests") v = v.split(",").map((x) => x.trim()).filter(Boolean);
   if (key === "apiKey" || key === "repo" || key === "branch") v = v.trim();
   state[group][key] = v;
+  if (key === "voice") setVoicePref(v);
   persistSoon();
 }
 
@@ -1777,6 +1813,7 @@ const actions = {
     persist();
     el.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
   },
+  "test-voice": () => speak("Hi! I'm the voice that will read your daily stories. Let's learn something cool today.", "voice-test"),
   "set-size": (el) => {
     state.settings.textSize = el.dataset.value;
     persist();
@@ -1855,6 +1892,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   const t = e.target;
   if (t.dataset.bind) bindField(t);
+  if (t.id === "voice-select") speak("Hi! This is the voice that will read your stories.", "voice-pick-" + t.value);
   if (t.id === "import-file" && t.files?.[0]) {
     const reader = new FileReader();
     reader.onload = () => {

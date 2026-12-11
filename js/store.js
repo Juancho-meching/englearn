@@ -25,7 +25,7 @@ const DEFAULT_STATE = {
   stats: { matchBest: 0, tfCorrect: 0, clozeOk: 0, dictationOk: 0, cardsReviewed: 0, bestStreak: 0, goalDays: [] },
   badges: {},
   explored: {},
-  settings: { apiKey: "", model: "claude-opus-5-5", repo: "", branch: "main", logFormat: "md", textSize: "m" },
+  settings: { apiKey: "", model: "claude-opus-5-5", repo: "", branch: "main", logFormat: "md", textSize: "m", voice: "" },
 };
 
 let memoryFallback = null;
