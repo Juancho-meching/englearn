@@ -1,5 +1,5 @@
 // Service worker: la app abre sin conexión. Sube VERSION cuando cambies archivos.
-const VERSION = "el-v2";
+const VERSION = "el-v3";
 const SHELL = [
   "./",
   "index.html",

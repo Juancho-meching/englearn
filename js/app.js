@@ -23,6 +23,8 @@ import {
   voiceQuality,
   setVoicePref,
   onVoicesReady,
+  retryVoices,
+  isHomeScreenApp,
   toggleDictation,
   copyText,
   markup,
@@ -1534,23 +1536,29 @@ function aiGroup() {
 // ── Voz ──
 function voiceOptions(current) {
   const list = englishVoices();
-  if (!list.length) return `<option value="">Default voice</option>`;
+  if (!list.length) return `<option value="">iPhone's main English voice</option>`;
   return [`<option value="" ${!current ? "selected" : ""}>Best available (${esc(voiceLabel(list[0]))})</option>`]
     .concat(list.map((v) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === current ? "selected" : ""}>${esc(voiceLabel(v))}</option>`))
     .join("");
 }
 function voiceFoot() {
-  const best = englishVoices()[0];
-  const good = best && voiceQuality(best) >= 3;
-  const how = "On your iPhone: Settings → Accessibility → Spoken Content → Voices → English → download <b>Ava (Premium)</b>, Zoe, Evan or Nathan. It's free and works offline. Then reopen EngLearn and pick it here.";
-  return good ? `Natural voice ready. Want another one? ${how}` : `<b>Tip for a natural voice:</b> ${how}`;
+  const list = englishVoices();
+  const best = list[0];
+  const download = "Settings → Accessibility → Spoken Content → Voices → English → download <b>Ava (Premium)</b> (or Zoe, Evan, Nathan). It's free and works offline.";
+  if (!list.length) {
+    return `<b>Your iPhone didn't share its voice list${isHomeScreenApp() ? " with home-screen apps" : ""}.</b> No problem: EngLearn will use your iPhone's main English voice. To make it natural: ${download} Then <b>tap Ava so it has the checkmark ✓</b>, close EngLearn completely, reopen it and press “Test the voice”.`;
+  }
+  return voiceQuality(best) >= 3
+    ? `Natural voice ready (${list.length} English voices found). Want another one? ${download} Then reopen EngLearn and pick it here.`
+    : `<b>Tip for a natural voice:</b> ${download} Then reopen EngLearn and pick it here.`;
 }
-onVoicesReady(() => {
+function refreshVoiceUI() {
   const sel = document.getElementById("voice-select");
   if (sel) sel.innerHTML = voiceOptions(state.settings.voice);
   const foot = document.getElementById("voice-foot");
   if (foot) foot.innerHTML = voiceFoot();
-});
+}
+onVoicesReady(refreshVoiceUI);
 
 function renderSettings() {
   renderTopbar();
@@ -1593,6 +1601,7 @@ function renderSettings() {
     <input type="file" id="import-file" accept="application/json" hidden />
     <p class="group-foot">Your progress lives in this browser. The backup doesn't include your key.</p>
     <p class="footnote center" style="padding:24px 0 8px">EngLearn · ${DROPS.length} curated lessons · 4 mini-games</p>`;
+  if (!englishVoices().length) retryVoices(refreshVoiceUI);
 }
 
 function bindField(el) {
@@ -1813,7 +1822,7 @@ const actions = {
     persist();
     el.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
   },
-  "test-voice": () => speak("Hi! I'm the voice that will read your daily stories. Let's learn something cool today.", "voice-test"),
+  "test-voice": () => (refreshVoiceUI(), speak("Hi! I'm the voice that will read your daily stories. Let's learn something cool today.", "voice-test")),
   "set-size": (el) => {
     state.settings.textSize = el.dataset.value;
     persist();

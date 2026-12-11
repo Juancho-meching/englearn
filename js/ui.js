@@ -152,9 +152,17 @@ export function englishVoices() {
 export function setVoicePref(uri) {
   voicePref = uri || "";
 }
+// iOS a veces entrega la lista vacía al principio (sobre todo en la app de pantalla de inicio)
+// y no siempre avisa con "voiceschanged": se reintenta unos segundos.
 export function onVoicesReady(fn) {
   window.speechSynthesis?.addEventListener?.("voiceschanged", fn);
 }
+export function retryVoices(fn, tries = 12) {
+  if (englishVoices().length || tries <= 0) return fn();
+  try { window.speechSynthesis?.getVoices?.(); } catch {}
+  setTimeout(() => retryVoices(fn, tries - 1), 300);
+}
+export const isHomeScreenApp = () => window.navigator.standalone === true || window.matchMedia?.("(display-mode: standalone)").matches;
 function pickVoice() {
   const list = englishVoices();
   return (voicePref && list.find((v) => v.voiceURI === voicePref)) || list[0];
