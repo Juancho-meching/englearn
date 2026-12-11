@@ -1,4 +1,4 @@
-// CultureFluent — banco curado de cápsulas diarias (Daily Drops).
+// EngLearn — banco curado de cápsulas diarias (Daily Drops).
 // Marcado en los párrafos: [[id|texto visible]] convierte el texto en una palabra
 // tocable que abre su ficha de la bóveda (id = vault[].id).
 // Progresión: días 1–3 A2+, días 4–6 B1−, día 7 B1. Desde el día 8, el modo IA

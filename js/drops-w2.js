@@ -1,4 +1,4 @@
-// CultureFluent — semana 2 (días 8–14).
+// EngLearn — semana 2 (días 8–14).
 // Misma estructura que js/drops.js, con seis términos por bóveda.
 // Progresión: días 8–9 B1, días 10–12 B1+, días 13–14 B2−.
 

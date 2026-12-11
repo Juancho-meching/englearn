@@ -4,35 +4,35 @@ import { EXPLORE_A } from "./explore-a.js";
 import { EXPLORE_B } from "./explore-b.js";
 
 export const CATS = [
-  { id: "cine", name: "Cine", emoji: "🎬", tone: "film", match: ["cine", "series", "película"] },
-  { id: "musica", name: "Música", emoji: "🎧", tone: "music", match: ["música", "musica"] },
-  { id: "historia", name: "Historia", emoji: "🏛️", tone: "history", match: ["historia"] },
-  { id: "arte", name: "Arte", emoji: "🎨", tone: "art", match: ["arte"] },
-  { id: "tecnologia", name: "Tecnología", emoji: "💻", tone: "tech", match: ["tecnología", "tecnologia"] },
-  { id: "ciencia", name: "Ciencia", emoji: "🔭", tone: "science", match: ["ciencia"] },
-  { id: "mitologia", name: "Mitología", emoji: "⚡", tone: "myth", match: ["mitología", "mitologia"] },
-  { id: "diseno", name: "Diseño", emoji: "✏️", tone: "design", match: ["diseño", "diseno"] },
-  { id: "deporte", name: "Deporte", emoji: "⚽", tone: "sport", match: ["deporte", "deportes", "fútbol"] },
-  { id: "gastronomia", name: "Gastronomía", emoji: "🍝", tone: "food", match: ["gastronomía", "gastronomia", "comida"] },
-  { id: "sociedad", name: "Sociedad", emoji: "🌍", tone: "society", match: ["sociedad", "lenguaje"] },
-  { id: "ingles", name: "Inglés", emoji: "🗣️", tone: "english", match: ["inglés", "ingles"] },
+  { id: "cine", name: "Film", emoji: "🎬", tone: "film", match: ["cine", "series", "película", "film", "movie", "cinema"] },
+  { id: "musica", name: "Music", emoji: "🎧", tone: "music", match: ["música", "musica", "music"] },
+  { id: "historia", name: "History", emoji: "🏛️", tone: "history", match: ["historia", "history"] },
+  { id: "arte", name: "Art", emoji: "🎨", tone: "art", match: ["arte", "art"] },
+  { id: "tecnologia", name: "Tech", emoji: "💻", tone: "tech", match: ["tecnología", "tecnologia", "tech", "technology"] },
+  { id: "ciencia", name: "Science", emoji: "🔭", tone: "science", match: ["ciencia", "science"] },
+  { id: "mitologia", name: "Mythology", emoji: "⚡", tone: "myth", match: ["mitología", "mitologia", "myth", "mythology"] },
+  { id: "diseno", name: "Design", emoji: "✏️", tone: "design", match: ["diseño", "diseno", "design"] },
+  { id: "deporte", name: "Sports", emoji: "⚽", tone: "sport", match: ["deporte", "deportes", "fútbol", "sport", "sports", "football", "soccer"] },
+  { id: "gastronomia", name: "Food", emoji: "🍝", tone: "food", match: ["gastronomía", "gastronomia", "comida", "food", "cooking", "gastronomy"] },
+  { id: "sociedad", name: "Society", emoji: "🌍", tone: "society", match: ["sociedad", "lenguaje", "society", "language"] },
+  { id: "ingles", name: "English", emoji: "🗣️", tone: "english", match: ["inglés", "ingles", "english"] },
 ];
 
 export const KINDS = {
-  video: { label: "Video", action: "YouTube", verb: "Ver" },
-  music: { label: "Música", action: "Apple Music", verb: "Escuchar" },
-  podcast: { label: "Podcast", action: "Podcasts", verb: "Escuchar" },
-  wiki: { label: "Wikipedia", action: "Wikipedia", verb: "Leer" },
-  read: { label: "Lectura", action: "Leer", verb: "Leer" },
-  free: { label: "Colección", action: "Abrir", verb: "Colecciones" },
+  video: { label: "Video", action: "YouTube", verb: "Watch" },
+  music: { label: "Music", action: "Apple Music", verb: "Listen" },
+  podcast: { label: "Podcast", action: "Podcasts", verb: "Listen" },
+  wiki: { label: "Wikipedia", action: "Wikipedia", verb: "Read" },
+  read: { label: "Reading", action: "Read", verb: "Read" },
+  free: { label: "Collection", action: "Open", verb: "Collections" },
 };
 
 export const FILTERS = [
-  { id: "all", label: "Todo", kinds: null },
-  { id: "watch", label: "Ver", kinds: ["video"] },
-  { id: "listen", label: "Escuchar", kinds: ["music", "podcast"] },
-  { id: "read", label: "Leer", kinds: ["wiki", "read"] },
-  { id: "free", label: "Colecciones", kinds: ["free"] },
+  { id: "all", label: "All", kinds: null },
+  { id: "watch", label: "Watch", kinds: ["video"] },
+  { id: "listen", label: "Listen", kinds: ["music", "podcast"] },
+  { id: "read", label: "Read", kinds: ["wiki", "read"] },
+  { id: "free", label: "Collections", kinds: ["free"] },
 ];
 
 function valid(it) {
@@ -69,7 +69,7 @@ export function orderedCats(state) {
 // Área de la cápsula del día a partir de su «kicker» (p. ej. «Música · Historia»).
 export function catForKicker(kicker = "") {
   const first = kicker.split("·")[0].trim().toLowerCase();
-  if (first === "lenguaje") return "ingles";
+  if (first === "lenguaje" || first === "language") return "ingles";
   const c = CATS.find((x) => x.match.some((m) => first.startsWith(m)));
   return c ? c.id : null;
 }
@@ -98,16 +98,16 @@ export function dailyPicks(state, todayIso, drop) {
   };
 
   const dropCat = drop ? catForKicker(drop.kicker) : null;
-  if (dropCat) add(pickFrom(pool.filter((it) => it.cat === dropCat), todayIso + "drop"), "Va con la cápsula de hoy");
-  add(pickFrom(pool.filter((it) => it.kind === "music"), todayIso + "music"), "Para escuchar hoy");
+  if (dropCat) add(pickFrom(pool.filter((it) => it.cat === dropCat), todayIso + "drop"), "Goes with today's lesson");
+  add(pickFrom(pool.filter((it) => it.kind === "music"), todayIso + "music"), "To listen to today");
 
   const top = cats.slice(0, 6);
   const focus = top[dayIndex % top.length];
-  add(pickFrom(pool.filter((it) => it.cat === focus.id && it.kind === "video"), todayIso + "video"), `Porque te interesa ${focus.name.toLowerCase()}`);
+  add(pickFrom(pool.filter((it) => it.cat === focus.id && it.kind === "video"), todayIso + "video"), `Because you like ${focus.name.toLowerCase()}`);
   const other = top[(dayIndex + 3) % top.length];
-  add(pickFrom(pool.filter((it) => it.cat === other.id && ["wiki", "read", "free"].includes(it.kind)), todayIso + "read"), "Para leer con calma");
+  add(pickFrom(pool.filter((it) => it.cat === other.id && ["wiki", "read", "free"].includes(it.kind)), todayIso + "read"), "To read calmly");
 
-  for (let i = 0; picks.length < 4 && i < 20; i++) add(pickFrom(pool, todayIso + "fill" + i), "Una sorpresa");
+  for (let i = 0; picks.length < 4 && i < 20; i++) add(pickFrom(pool, todayIso + "fill" + i), "A surprise");
   return picks;
 }
 

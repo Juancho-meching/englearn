@@ -2,7 +2,8 @@
 // Nada se envía a ningún servidor salvo las llamadas opcionales a la API de Claude.
 import { DROPS, LEVELS } from "./content.js";
 
-const KEY = "culturefluent:v1";
+const KEY = "englearn:v1";
+const LEGACY_KEY = "culturefluent:v1"; // nombre anterior de la app: se migra una vez y no se borra
 const INTERVALS = [1, 2, 4, 7, 15, 30]; // días entre repasos según la «caja» (1–6)
 
 const DEFAULT_STATE = {
@@ -10,10 +11,10 @@ const DEFAULT_STATE = {
   profile: {
     name: "",
     music: "Frank Sinatra, Kygo, Twenty One Pilots",
-    screen: "Cine en general",
-    interests: ["Historia", "Arte", "Cine", "Tecnología", "Ciencia", "Mitología", "Diseño", "Gastronomía", "Sociedad"],
+    screen: "Movies in general",
+    interests: ["History", "Art", "Film", "Tech", "Science", "Mythology", "Design", "Food", "Society"],
     minutes: 15,
-    goal: "Ser culto, hablar bien y sostener conversaciones fluidas.",
+    goal: "Be cultured, speak well and hold fluent conversations.",
     baseLevel: "A2+",
   },
   current: 1,
@@ -35,7 +36,9 @@ function clone(o) {
 
 export function load() {
   try {
-    const raw = localStorage.getItem(KEY);
+    // Migración única: si aún no existe la clave nueva, usa los datos de la clave antigua
+    // (se guardarán con la clave nueva en el próximo save(); la antigua se conserva).
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
     if (!raw) return clone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
     return {
@@ -66,6 +69,8 @@ export function save(state) {
 export function reset() {
   try {
     localStorage.removeItem(KEY);
+    // Si no se borra también la antigua, load() la volvería a migrar tras un reinicio explícito.
+    localStorage.removeItem(LEGACY_KEY);
   } catch {}
   memoryFallback = null;
   return clone(DEFAULT_STATE);
@@ -211,23 +216,23 @@ function categoryCount(state, word) {
 }
 
 export const BADGES = [
-  { id: "first", icon: "🌱", name: "Primer paso", desc: "Completa tu primera cápsula.", test: (s) => completedDays(s).length >= 1 },
-  { id: "goal1", icon: "🎯", name: "Meta cumplida", desc: "Llega a tu meta diaria de XP.", test: (s) => s.stats.goalDays.length >= 1 },
-  { id: "streak3", icon: "🔥", name: "En racha", desc: "3 días seguidos.", test: (s) => s.stats.bestStreak >= 3 },
-  { id: "streak7", icon: "⚡️", name: "Imparable", desc: "7 días seguidos.", test: (s) => s.stats.bestStreak >= 7 },
-  { id: "melo", icon: "🎧", name: "Melómano", desc: "3 cápsulas de música.", test: (s) => categoryCount(s, "música") >= 3 },
-  { id: "cine", icon: "🎬", name: "Cinéfilo", desc: "Una cápsula de cine.", test: (s) => categoryCount(s, "cine") >= 1 },
-  { id: "curator", icon: "🖼️", name: "Curador", desc: "Cápsulas de arte e historia.", test: (s) => categoryCount(s, "arte") >= 1 && categoryCount(s, "historia") >= 1 },
-  { id: "match", icon: "⏱️", name: "Mente rápida", desc: "12 parejas en un Match.", test: (s) => s.stats.matchBest >= 12 },
-  { id: "tf", icon: "🧠", name: "Detective cultural", desc: "20 aciertos en Verdadero o falso.", test: (s) => s.stats.tfCorrect >= 20 },
-  { id: "cloze", icon: "🧩", name: "Rompecabezas", desc: "15 frases completadas.", test: (s) => s.stats.clozeOk >= 15 },
-  { id: "ear", icon: "👂", name: "Oído fino", desc: "10 dictados perfectos.", test: (s) => s.stats.dictationOk >= 10 },
-  { id: "goal5", icon: "🏆", name: "Constante", desc: "Cumple tu meta 5 días.", test: (s) => s.stats.goalDays.length >= 5 },
-  { id: "vault25", icon: "📚", name: "Coleccionista", desc: "25 expresiones en la bóveda.", test: (s) => Object.keys(s.vault).length >= 25 },
-  { id: "b1", icon: "🚀", name: "Nivel B1", desc: "Alcanza el nivel B1.", test: (s) => LEVELS.indexOf(levelForDay(s, s.current)) >= LEVELS.indexOf("B1") },
-  { id: "explorer", icon: "🧭", name: "Explorador", desc: "Explora 10 recomendaciones.", test: (s) => Object.keys(s.explored || {}).length >= 10 },
-  { id: "polymath", icon: "🌍", name: "Mente curiosa", desc: "Explora 6 áreas distintas.", test: (s) => new Set(Object.values(s.explored || {}).map((v) => v.cat)).size >= 6 },
-  { id: "xp1000", icon: "💎", name: "1.000 XP", desc: "Suma mil puntos de experiencia.", test: (s) => s.xp.total >= 1000 },
+  { id: "first", icon: "🌱", name: "First step", desc: "Finish your first lesson.", test: (s) => completedDays(s).length >= 1 },
+  { id: "goal1", icon: "🎯", name: "Goal reached", desc: "Hit your daily XP goal.", test: (s) => s.stats.goalDays.length >= 1 },
+  { id: "streak3", icon: "🔥", name: "On a roll", desc: "3 days in a row.", test: (s) => s.stats.bestStreak >= 3 },
+  { id: "streak7", icon: "⚡️", name: "Unstoppable", desc: "7 days in a row.", test: (s) => s.stats.bestStreak >= 7 },
+  { id: "melo", icon: "🎧", name: "Music lover", desc: "3 music lessons.", test: (s) => categoryCount(s, "música") >= 3 },
+  { id: "cine", icon: "🎬", name: "Film buff", desc: "One film lesson.", test: (s) => categoryCount(s, "cine") >= 1 },
+  { id: "curator", icon: "🖼️", name: "Curator", desc: "Art and history lessons.", test: (s) => categoryCount(s, "arte") >= 1 && categoryCount(s, "historia") >= 1 },
+  { id: "match", icon: "⏱️", name: "Quick mind", desc: "12 pairs in one Speed Match.", test: (s) => s.stats.matchBest >= 12 },
+  { id: "tf", icon: "🧠", name: "Culture detective", desc: "20 correct answers in True or False.", test: (s) => s.stats.tfCorrect >= 20 },
+  { id: "cloze", icon: "🧩", name: "Puzzle solver", desc: "15 sentences completed.", test: (s) => s.stats.clozeOk >= 15 },
+  { id: "ear", icon: "👂", name: "Sharp ear", desc: "10 perfect dictations.", test: (s) => s.stats.dictationOk >= 10 },
+  { id: "goal5", icon: "🏆", name: "Consistent", desc: "Reach your goal on 5 days.", test: (s) => s.stats.goalDays.length >= 5 },
+  { id: "vault25", icon: "📚", name: "Collector", desc: "25 expressions in your vault.", test: (s) => Object.keys(s.vault).length >= 25 },
+  { id: "b1", icon: "🚀", name: "Level B1", desc: "Reach level B1.", test: (s) => LEVELS.indexOf(levelForDay(s, s.current)) >= LEVELS.indexOf("B1") },
+  { id: "explorer", icon: "🧭", name: "Explorer", desc: "Explore 10 recommendations.", test: (s) => Object.keys(s.explored || {}).length >= 10 },
+  { id: "polymath", icon: "🌍", name: "Curious mind", desc: "Explore 6 different areas.", test: (s) => new Set(Object.values(s.explored || {}).map((v) => v.cat)).size >= 6 },
+  { id: "xp1000", icon: "💎", name: "1,000 XP", desc: "Earn a thousand experience points.", test: (s) => s.xp.total >= 1000 },
 ];
 
 export function checkBadges(state) {

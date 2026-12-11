@@ -1,4 +1,4 @@
-// CultureFluent — Explorar (parte B): historia, ciencia, tecnología, deporte, gastronomía, sociedad.
+// EngLearn — Explorar (parte B): historia, ciencia, tecnología, deporte, gastronomía, sociedad.
 export const EXPLORE_B = [
   {"id": "historia-01", "cat": "historia", "kind": "wiki", "title": "Inca Empire", "by": "Simple English Wikipedia", "why": "El imperio más grande de la América precolombina, contado en inglés sencillo. Aprendes vocabulario de historia (empire, ruler, conquest) sobre algo que ya conoces de tu continente.", "mins": 12, "level": "Fácil", "url": "https://simple.wikipedia.org/wiki/Inca_Empire"},
   {"id": "historia-02", "cat": "historia", "kind": "wiki", "title": "Aztecs", "by": "Simple English Wikipedia", "why": "Tenochtitlan, los dioses y la llegada de Cortés en frases cortas. Ideal para practicar el pasado simple (built, ruled, fell) y conectar con tu gusto por la mitología.", "mins": 15, "level": "Fácil", "url": "https://simple.wikipedia.org/wiki/Aztecs"},

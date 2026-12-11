@@ -1,8 +1,8 @@
 {
-  "name": "CultureFluent",
-  "short_name": "CultureFluent",
-  "description": "Inglés con cultura: una cápsula diaria de historia, arte, cine y música.",
-  "lang": "es",
+  "name": "EngLearn",
+  "short_name": "EngLearn",
+  "description": "Learn English through culture: a daily capsule of history, art, film and music.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

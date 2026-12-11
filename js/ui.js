@@ -116,7 +116,7 @@ export function closeSheet() {
 export const sheetHead = (title, sub = "") => `
   <div class="sheet-head">
     <div>${sub ? `<p class="sheet-sub">${sub}</p>` : ""}<h2 class="sheet-title" id="sheet-title">${title}</h2></div>
-    <button class="close-btn" data-action="close-sheet" aria-label="Cerrar">${I.x}</button>
+    <button class="close-btn" data-action="close-sheet" aria-label="Close">${I.x}</button>
   </div>`;
 
 // ── Voz: pronunciación (TTS) ──
@@ -132,7 +132,7 @@ function pickVoice() {
 window.speechSynthesis?.addEventListener?.("voiceschanged", pickVoice);
 
 export function speak(text, key = text, rate = 0.92) {
-  if (!("speechSynthesis" in window)) return toast("Este navegador no puede leer en voz alta.");
+  if (!("speechSynthesis" in window)) return toast("This browser can't read text aloud.");
   const synth = window.speechSynthesis;
   if (synth.speaking && speakingKey === key) {
     synth.cancel();
@@ -170,7 +170,7 @@ function syncSpeakButtons() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer = null;
 export function toggleDictation(btn, onText) {
-  if (!SR) return toast("Usa el micrófono del teclado de tu teléfono para dictar.");
+  if (!SR) return toast("Use your phone keyboard's mic to dictate.");
   if (recognizer) {
     recognizer.stop();
     return;
@@ -185,7 +185,7 @@ export function toggleDictation(btn, onText) {
     }
   };
   recognizer.onerror = (e) => {
-    if (e.error === "not-allowed") toast("Permite el acceso al micrófono para dictar.");
+    if (e.error === "not-allowed") toast("Allow microphone access to dictate.");
   };
   recognizer.onend = () => {
     recognizer = null;
@@ -210,7 +210,7 @@ export async function copyText(text) {
     document.execCommand("copy");
     ta.remove();
   }
-  toast("Copiado");
+  toast("Copied");
 }
 
 // Marcado [[id|texto]] → botón tocable

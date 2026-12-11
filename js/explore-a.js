@@ -1,4 +1,4 @@
-// CultureFluent — Explorar (parte A): cine, música, arte, diseño, mitología, inglés.
+// EngLearn — Explorar (parte A): cine, música, arte, diseño, mitología, inglés.
 export const EXPLORE_A = [
   {"id": "cine-01", "cat": "cine", "kind": "wiki", "title": "Charlie Chaplin", "by": "Simple English Wikipedia", "why": "La vida del genio del cine mudo, de la pobreza en Londres a Hollywood. Inglés sencillo para practicar el pasado simple de verbos como was born, became, made.", "mins": 10, "level": "Fácil", "url": "https://simple.wikipedia.org/wiki/Charlie_Chaplin"},
   {"id": "cine-02", "cat": "cine", "kind": "wiki", "title": "Citizen Kane", "by": "Simple English Wikipedia", "why": "La película que muchos críticos llaman la mejor de la historia. Aprenderás vocabulario de cine en inglés: plot, director, shot, critics.", "mins": 12, "level": "Fácil", "url": "https://simple.wikipedia.org/wiki/Citizen_Kane"},

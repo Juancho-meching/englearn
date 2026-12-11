@@ -97,18 +97,18 @@ export function basicReview(text, drop) {
   }
 
   const tips = [];
-  if (sentences.length < 3) tips.push("Intenta escribir al menos 3 oraciones: la fluidez se construye con volumen.");
+  if (sentences.length < 3) tips.push("Try writing at least 3 sentences: fluency grows with practice.");
   const missing = required.filter((r) => !r.ok);
-  if (missing.length) tips.push(`Te faltó usar: ${missing.map((r) => `«${r.label}»`).join(", ")}.`);
-  if (drop.challenge.pickOne && usedVault.length === 0) tips.push("Agrega una de las palabras de la bóveda de hoy.");
-  if (!missing.length && usedVault.length) tips.push("Usaste las expresiones objetivo. Así se fija el vocabulario.");
+  if (missing.length) tips.push(`Don't forget to use: ${missing.map((r) => `“${r.label}”`).join(", ")}.`);
+  if (drop.challenge.pickOne && usedVault.length === 0) tips.push("Add one of today's vault words.");
+  if (!missing.length && usedVault.length) tips.push("You used the target expressions. That's how new words stick.");
 
   return {
     mode: "basic",
     verdict:
       corrections.length === 0
-        ? "No encontré errores típicos. Para una corrección completa, activa el modo IA en Ajustes."
-        : `Encontré ${corrections.length} detalle${corrections.length > 1 ? "s" : ""} para pulir.`,
+        ? "Nice work! No common mistakes found. For a full correction, turn on AI mode in Settings."
+        : `Good effort! I found ${corrections.length} small thing${corrections.length > 1 ? "s" : ""} to polish.`,
     corrections,
     used: [...required.filter((r) => r.ok).map((r) => r.label), ...usedVault.map((v) => v.term)],
     tips,

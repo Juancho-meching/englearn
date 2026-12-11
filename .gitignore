@@ -1,5 +1,6 @@
 ﻿# Nunca subas claves ni respaldos personales
 *.env
 culturefluent-respaldo-*.json
+englearn-backup-*.json
 .DS_Store
 Thumbs.db

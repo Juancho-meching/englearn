@@ -1,6 +1,6 @@
-# CultureFluent
+# EngLearn
 
-**Inglés con cultura, diez minutos al día.** Una app web para el celular que entrega una cápsula diaria (*Daily Drop*) con historia, arte, cine y música en inglés, a tu nivel y un poco más arriba.
+**Inglés con cultura, un día a la vez.** La interfaz está en inglés; los significados y explicaciones, en español. Una app web para el celular que entrega una cápsula diaria (*Daily Drop*) con historia, arte, cine y música en inglés, a tu nivel y un poco más arriba.
 
 Funciona sin servidor ni instalación: se publica gratis con **GitHub Pages** y se agrega a la pantalla de inicio del teléfono como si fuera una app.
 
@@ -8,12 +8,12 @@ Funciona sin servidor ni instalación: se publica gratis con **GitHub Pages** y 
 
 ## Qué hace
 
-Cada día tiene cinco partes, pensadas para 10 a 15 minutos:
+Cada día tiene cinco partes, pensadas para 15 a 20 minutos:
 
 | # | Parte | Qué haces |
 |---|---|---|
 | 1 | **Cultural hook** | Lees una historia real en inglés. Tocas las expresiones subrayadas para ver su significado. Puedes escucharla en voz alta. |
-| 2 | **Word & phrase vault** | Ves 4 expresiones nativas con pronunciación figurada, significado y dos ejemplos (vida diaria y cine o música). |
+| 2 | **Word & phrase vault** | Ves 6 expresiones nativas con pronunciación figurada, significado y dos ejemplos (vida diaria y cine o música). |
 | 3 | **Media del día** | Recibes una canción, escena o podcast con lo que debes notar exactamente, más una mini-regla de gramática. |
 | 4 | **Micro-reto** | Respondes en inglés, escribiendo o dictando. La app marca en vivo si usaste las expresiones y te corrige con «Dijiste → Natural». |
 | 5 | **Cierre** | Guardas el progreso y se genera tu **Daily Log** en Markdown o JSON, listo para subir a este repositorio. |
@@ -37,19 +37,19 @@ Además:
 
 ## Publicarla en GitHub Pages (una sola vez)
 
-1. **Crea un repositorio** en GitHub, por ejemplo `culturefluent`.
+1. **Crea un repositorio** en GitHub, por ejemplo `englearn`.
    - Con una cuenta gratuita, GitHub Pages necesita un repositorio **público**. Tus Daily Logs también serán públicos. Si prefieres que sean privados, usa un segundo repositorio privado solo para los logs (ver abajo).
 2. **Sube los archivos.** En el repositorio: *Add file → Upload files* y arrastra todo el contenido de esta carpeta (incluido `.nojekyll`). Luego *Commit changes*.
 3. **Activa Pages.** *Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save*.
 4. Espera uno o dos minutos y abre en tu celular:
-   `https://TU-USUARIO.github.io/culturefluent/`
+   `https://juancho-meching.github.io/englearn/`
 5. **Instálala en el teléfono:**
    - **iPhone (Safari):** botón Compartir → *Agregar a inicio*.
    - **Android (Chrome):** menú ⋮ → *Instalar app* o *Agregar a pantalla principal*.
 
 ## Guardar el progreso en GitHub desde el celular
 
-1. En la app, ve a **Ajustes → GitHub** y escribe `tu-usuario/culturefluent` (o el repositorio privado de logs).
+1. En la app, ve a **Ajustes → GitHub** y escribe `Juancho-meching/englearn` (o el repositorio privado de logs).
 2. Al terminar cada día, toca **Guardar progreso → Crear archivo en GitHub**.
 3. Se abre GitHub con el archivo `logs/AAAA-MM-DD-dia-NN.md` ya escrito. Solo toca **Commit changes**.
 
@@ -73,7 +73,7 @@ También puedes copiar el log o compartirlo con el botón del sistema.
 ## Estructura
 
 ```
-culturefluent/
+englearn/
 ├── index.html            Entrada de la app
 ├── manifest.webmanifest  Datos para instalarla en el teléfono
 ├── sw.js                 Funcionamiento sin conexión

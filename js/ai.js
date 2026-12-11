@@ -24,7 +24,7 @@ function fallbackParams(model) {
   return {};
 }
 
-const MENTOR = `You are CultureFluent, a warm, expert English mentor and cultural curator for a Spanish-speaking adult learner.
+const MENTOR = `You are EngLearn, a warm, expert English mentor and cultural curator for a Spanish-speaking adult learner.
 The learner is serious, curious and wants to sound cultured and fluent. Avoid childish, robotic or school-like content.
 Explanations for the learner are written in neutral Latin American Spanish; English examples are natural and native-like.
 Be factually careful: only state cultural or historical facts you are confident about. Never quote song lyrics; describe them instead.`;
@@ -46,10 +46,10 @@ async function call({ apiKey, model, system, user, schema, effort, maxTokens }) 
     throw new Error(friendlyError(err));
   }
   if (response.stop_reason === "refusal") {
-    throw new Error("La IA no pudo responder esta petición. Prueba con otra formulación.");
+    throw new Error("The AI couldn't answer this request. Try asking in a different way.");
   }
   if (response.stop_reason === "max_tokens") {
-    throw new Error("La respuesta quedó incompleta. Inténtalo de nuevo.");
+    throw new Error("The answer was cut off. Please try again.");
   }
   const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   return schema ? JSON.parse(text) : text;
@@ -57,12 +57,12 @@ async function call({ apiKey, model, system, user, schema, effort, maxTokens }) 
 
 function friendlyError(err) {
   const status = err?.status;
-  if (status === 401) return "La clave de API no es válida. Revísala en Ajustes.";
-  if (status === 403) return "Tu clave no tiene permiso para este modelo.";
-  if (status === 429) return "Demasiadas peticiones o sin saldo. Espera un momento o revisa tu cuenta.";
-  if (status === 529 || status >= 500) return "El servicio está saturado. Inténtalo en unos minutos.";
-  if (!navigator.onLine) return "Sin conexión a internet.";
-  return `No se pudo conectar con la IA (${err?.message || "error desconocido"}).`;
+  if (status === 401) return "The API key isn't valid. Check it in Settings.";
+  if (status === 403) return "Your key doesn't have access to this model.";
+  if (status === 429) return "Too many requests or no credit left. Wait a moment or check your account.";
+  if (status === 529 || status >= 500) return "The service is busy right now. Try again in a few minutes.";
+  if (!navigator.onLine) return "No internet connection.";
+  return `Couldn't connect to the AI (${err?.message || "unknown error"}).`;
 }
 
 // ── 1. Corregir el micro-reto ──
@@ -147,7 +147,7 @@ const DROP_SCHEMA = {
   required: ["kicker", "title", "forYou", "hook", "fact", "smalltalk", "deeper", "vault", "media", "challenge"],
   properties: {
     kicker: { type: "string", description: "Categorías en español, ej. «Cine · Historia». La primera palabra: Música, Cine, Arte, Historia, Mitología, Ciencia, Diseño, Gastronomía o Sociedad." },
-    forYou: { type: "string", description: "Por qué este tema es para el alumno, en español, máx. 8 palabras. Ej.: «Porque escuchas a Kygo»" },
+    forYou: { type: "string", description: "Por qué este tema es para el alumno, en inglés sencillo (se muestra como etiqueta de la interfaz), máx. 8 palabras. Ej.: «Because you listen to Kygo»" },
     smalltalk: {
       type: "object",
       additionalProperties: false,

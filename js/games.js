@@ -8,33 +8,33 @@ import { I, esc, shuffle, speak, stopSpeaking, haptic, toggleDictation, plain } 
 export const GAMES = [
   {
     id: "match",
-    name: "Match contrarreloj",
-    desc: "Une cada expresión con su significado antes de que se acabe el tiempo.",
-    meta: "60 s · 2 XP por pareja",
+    name: "Speed Match",
+    desc: "Match each expression with its meaning before time runs out.",
+    meta: "60 s · 2 XP per pair",
     icon: I.timer,
     grad: "g-match",
   },
   {
     id: "tf",
-    name: "¿Verdadero o falso?",
-    desc: "Datos de historia, arte, cine y ciencia en inglés. Toca las palabras para entenderlas.",
-    meta: "8 datos · 5 XP por acierto",
+    name: "True or False?",
+    desc: "Facts about history, art, film and science in English. Tap the words to understand them.",
+    meta: "8 facts · 5 XP per correct answer",
     icon: I.sparkle,
     grad: "g-tf",
   },
   {
     id: "cloze",
-    name: "Completa la frase",
-    desc: "Frases reales con un hueco. Elige la expresión que encaja.",
-    meta: "8 frases · 5 XP por acierto",
+    name: "Fill the Gap",
+    desc: "Real sentences with a gap. Pick the expression that fits.",
+    meta: "8 sentences · 5 XP per correct answer",
     icon: I.quote,
     grad: "g-cloze",
   },
   {
     id: "dict",
-    name: "Escucha y escribe",
-    desc: "Escucha una frase y escríbela, o repítela con tu voz.",
-    meta: "5 frases · hasta 8 XP cada una",
+    name: "Listen & Type",
+    desc: "Listen to a sentence and type it, or say it out loud.",
+    meta: "5 sentences · up to 8 XP each",
     icon: I.podcast,
     grad: "g-dict",
   },
@@ -45,7 +45,7 @@ let ctx = null; // { state, persist, award, exit, rerender }
 
 export function bestOf(state, id) {
   const st = state.stats;
-  return { match: st.matchBest ? `Récord: ${st.matchBest} parejas` : "", tf: st.tfCorrect ? `${st.tfCorrect} aciertos` : "", cloze: st.clozeOk ? `${st.clozeOk} frases` : "", dict: st.dictationOk ? `${st.dictationOk} perfectas` : "" }[id];
+  return { match: st.matchBest ? `Best: ${st.matchBest} pairs` : "", tf: st.tfCorrect ? `${st.tfCorrect} correct` : "", cloze: st.clozeOk ? `${st.clozeOk} sentences` : "", dict: st.dictationOk ? `${st.dictationOk} perfect` : "" }[id];
 }
 
 export function isPlaying() {
@@ -84,7 +84,7 @@ export function renderGame(root) {
   root.innerHTML = `
     <div class="game ${m.grad}">
       <header class="game-bar">
-        <button class="round-btn" data-action="g-quit" aria-label="Salir del juego">${I.x}</button>
+        <button class="round-btn" data-action="g-quit" aria-label="Quit game">${I.x}</button>
         <div class="game-title">${m.name}</div>
         <div class="game-progress">${progressLabel()}</div>
       </header>
@@ -103,7 +103,7 @@ export function renderGame(root) {
 
 function progressLabel() {
   if (g.done) return "";
-  if (g.id === "match") return `<span class="pill-dark" aria-label="${g.pairs} parejas">${I.check}${g.pairs}</span>`;
+  if (g.id === "match") return `<span class="pill-dark" aria-label="${g.pairs} pairs">${I.check}${g.pairs}</span>`;
   return `<span class="pill-dark">${g.i + 1}/${g.items.length}</span>`;
 }
 
@@ -118,32 +118,32 @@ function results() {
   let big, line;
   if (g.id === "match") {
     big = g.pairs;
-    line = g.pairs >= 12 ? "¡Mente rápida! 🔥" : g.pairs >= 6 ? "Muy bien, vas entrando en calor." : "Cada partida te hace más rápido.";
+    line = g.pairs >= 12 ? "Quick mind! 🔥" : g.pairs >= 6 ? "Nice, you're warming up." : "Every round makes you faster.";
   } else if (g.id === "dict") {
     big = `${g.perfect}/${g.items.length}`;
-    line = g.perfect >= 4 ? "Tienes oído de nativo. 👂" : "Escuchar todos los días entrena el oído más que nada.";
+    line = g.perfect >= 4 ? "You've got a native ear. 👂" : "Listening every day trains your ear like nothing else.";
   } else {
     big = `${g.score}/${g.items.length}`;
     const r = g.score / g.items.length;
-    line = r === 1 ? "¡Perfecto! 🏆" : r >= 0.75 ? "¡Muy bien! Ya lo dominas." : r >= 0.5 ? "Bien. Repite para fijarlo." : "Así se aprende: ahora ya lo sabes.";
+    line = r === 1 ? "Perfect! 🏆" : r >= 0.75 ? "Great! You've got this." : r >= 0.5 ? "Good. Play again to lock it in." : "That's how you learn: now you know it.";
   }
   return `
     <section class="results">
       <div class="results-badge">${m.icon}</div>
       <p class="results-big">${big}</p>
-      <p class="results-sub">${g.id === "match" ? "parejas en 60 segundos" : g.id === "dict" ? "frases perfectas" : "aciertos"}</p>
+      <p class="results-sub">${g.id === "match" ? "pairs in 60 seconds" : g.id === "dict" ? "perfect sentences" : "correct answers"}</p>
       <p class="results-line">${line}</p>
       <div class="results-xp">${I.bolt}+${g.xp} XP</div>
       ${
         g.badges.length
           ? `<div class="results-badges">${g.badges
-              .map((b) => `<div class="badge-pop"><span class="b-ico">${b.icon}</span><span><b>Logro desbloqueado</b><br>${esc(b.name)}</span></div>`)
+              .map((b) => `<div class="badge-pop"><span class="b-ico">${b.icon}</span><span><b>Badge unlocked</b><br>${esc(b.name)}</span></div>`)
               .join("")}</div>`
           : ""
       }
       <div class="results-actions">
-        <button class="btn btn-white btn-block" data-action="g-again">Jugar otra vez</button>
-        <button class="btn btn-glass btn-block" data-action="g-quit">Volver a juegos</button>
+        <button class="btn btn-white btn-block" data-action="g-again">Play again</button>
+        <button class="btn btn-glass btn-block" data-action="g-quit">Back to games</button>
       </div>
     </section>`;
 }
@@ -207,7 +207,7 @@ function matchView() {
   };
   return `
     <div class="m-timer"><span id="m-left">${Math.ceil(g.left)}</span><small>s</small></div>
-    <p class="game-hint">Toca una expresión y luego su significado.</p>
+    <p class="game-hint">Tap an expression, then its meaning.</p>
     <div class="m-board" id="m-board">
       <div class="m-col">${g.L.map((id) => cell("L", id)).join("")}</div>
       <div class="m-col">${g.R.map((id) => cell("R", id)).join("")}</div>
@@ -330,26 +330,26 @@ function tfView() {
   return `
     <article class="q-card">
       <div class="q-head"><span class="q-tag">${esc(q.tag)}</span>
-        <button class="round-btn sm" data-action="speak" data-text="${esc(plain(q.s))}" data-speak-key="tf" aria-label="Escuchar">${I.speaker}</button></div>
+        <button class="round-btn sm" data-action="speak" data-text="${esc(plain(q.s))}" data-speak-key="tf" aria-label="Listen">${I.speaker}</button></div>
       <p class="q-text" lang="en">${glossMarkup(q.s)}</p>
       ${
         gl
           ? `<div class="gloss-pop"><b lang="en">${esc(glossWord(q.s, g.gloss))}</b><span>${esc(gl)}</span></div>`
           : Object.keys(q.gloss).length
-          ? `<p class="q-tip">${I.tap} Toca las palabras subrayadas si no las conoces.</p>`
+          ? `<p class="q-tip">${I.tap} Tap the underlined words if you don't know them.</p>`
           : ""
       }
     </article>
     ${
       answered
         ? `<div class="verdict ${right ? "ok" : "bad"}">
-            <p class="v-head">${right ? I.check : I.x}${right ? "¡Correcto!" : "No exactamente"} · <b>${q.answer ? "Verdadero" : "Falso"}</b></p>
+            <p class="v-head">${right ? I.check : I.x}${right ? "Correct!" : "Not quite"} · <b>${q.answer ? "True" : "False"}</b></p>
             <p class="v-why">${esc(q.why)}</p>
           </div>
-          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Siguiente" : "Ver resultado"} ${I.arrowR}</button>`
+          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Next" : "See results"} ${I.arrowR}</button>`
         : `<div class="tf-btns">
-            <button class="tf-btn true" data-action="g-tf" data-v="1">${I.check}<span>Verdadero</span></button>
-            <button class="tf-btn false" data-action="g-tf" data-v="0">${I.x}<span>Falso</span></button>
+            <button class="tf-btn true" data-action="g-tf" data-v="1">${I.check}<span>True</span></button>
+            <button class="tf-btn false" data-action="g-tf" data-v="0">${I.x}<span>False</span></button>
           </div>`
     }`;
 }
@@ -391,14 +391,14 @@ function buildCloze(pool) {
 }
 
 function clozeView() {
-  if (!g.items.length) return `<p class="game-hint">Aún no hay frases. Completa una cápsula primero.</p>`;
+  if (!g.items.length) return `<p class="game-hint">No sentences yet. Finish a lesson first.</p>`;
   const q = g.items[g.i];
   const answered = g.picked !== null;
   const right = answered && g.picked === q.item.id;
   return `
     <article class="q-card">
-      <div class="q-head"><span class="q-tag">${q.item.preview ? "Expresión nueva" : "De tu bóveda"}</span>
-        ${answered ? `<button class="round-btn sm" data-action="speak" data-text="${esc(q.full)}" data-speak-key="cz" aria-label="Escuchar">${I.speaker}</button>` : ""}</div>
+      <div class="q-head"><span class="q-tag">${q.item.preview ? "New expression" : "From your vault"}</span>
+        ${answered ? `<button class="round-btn sm" data-action="speak" data-text="${esc(q.full)}" data-speak-key="cz" aria-label="Listen">${I.speaker}</button>` : ""}</div>
       <p class="q-text" lang="en">${esc(q.before)}${answered ? `<mark class="fill ${right ? "ok" : "bad"}">${esc(q.answer)}</mark>` : `<span class="blank">　　　　</span>`}${esc(q.after)}</p>
     </article>
     <div class="opts">
@@ -413,10 +413,10 @@ function clozeView() {
     ${
       answered
         ? `<div class="verdict ${right ? "ok" : "bad"}">
-            <p class="v-head">${right ? I.check : I.x}${right ? "¡Exacto!" : "Era otra"} · <b lang="en">${esc(q.item.term)}</b></p>
+            <p class="v-head">${right ? I.check : I.x}${right ? "Exactly!" : "Not quite"} · <b lang="en">${esc(q.item.term)}</b></p>
             <p class="v-why">${esc(q.item.meaning)}</p>
           </div>
-          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Siguiente" : "Ver resultado"} ${I.arrowR}</button>`
+          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Next" : "See results"} ${I.arrowR}</button>`
         : ""
     }`;
 }
@@ -440,11 +440,11 @@ function buildDictation(state, pool) {
   for (const v of pool) for (const ex of v.examples || []) out.push({ en: ex.en, src: v.term });
   for (let d = 1; d <= Math.min(DROPS.length, state.current); d++) {
     const t = S.dropFor(state, d)?.smalltalk;
-    if (t) out.push({ en: t.en, es: t.es, src: "Frase para conversar" });
+    if (t) out.push({ en: t.en, es: t.es, src: "Conversation starter" });
   }
   for (const t of TRIVIA) {
     const s = plain(t.s);
-    if (s.split(" ").length <= 12) out.push({ en: s, src: "Dato curioso" });
+    if (s.split(" ").length <= 12) out.push({ en: s, src: "Fun fact" });
   }
   return shuffle(out).slice(0, 5);
 }
@@ -493,28 +493,28 @@ function dictView() {
   const c = g.checked;
   return `
     <div class="dict-stage">
-      <button class="play-big" data-action="g-play" aria-label="Escuchar la frase">${I.play}</button>
+      <button class="play-big" data-action="g-play" aria-label="Play the sentence">${I.play}</button>
       <div class="row center-row">
-        <button class="chip-btn" data-action="g-slow">🐢 Más lento</button>
-        <button class="chip-btn" data-action="g-play">↻ Repetir</button>
+        <button class="chip-btn" data-action="g-slow">🐢 Slower</button>
+        <button class="chip-btn" data-action="g-play">↻ Replay</button>
       </div>
       ${q.src ? `<p class="game-hint">${esc(q.src)}</p>` : ""}
     </div>
     ${
       c
         ? `<article class="q-card">
-            <div class="q-head"><span class="q-tag">${Math.round(c.acc * 100)}% de precisión</span></div>
+            <div class="q-head"><span class="q-tag">${Math.round(c.acc * 100)}% accuracy</span></div>
             <p class="q-text dict-result" lang="en">${c.marked.map((m) => `<span class="${m.ok ? "w-ok" : "w-miss"}">${esc(m.w)}</span>`).join(" ")}</p>
             ${q.es ? `<p class="v-why" style="margin-top:8px">${esc(q.es)}</p>` : ""}
-            <p class="you-wrote"><span>Escribiste:</span> <span lang="en">${esc(g.input || "—")}</span></p>
+            <p class="you-wrote"><span>You wrote:</span> <span lang="en">${esc(g.input || "—")}</span></p>
           </article>
-          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Siguiente" : "Ver resultado"} ${I.arrowR}</button>`
+          <button class="btn btn-white btn-block" data-action="g-next">${g.i + 1 < g.items.length ? "Next" : "See results"} ${I.arrowR}</button>`
         : `<form class="dict-form" data-form="dict">
             <div class="dict-input">
-              <input id="dict-in" lang="en" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Escribe lo que oyes…" value="${esc(g.input)}" />
-              <button type="button" class="round-btn sm" data-action="g-mic" aria-label="Decirlo con tu voz">${I.mic}</button>
+              <input id="dict-in" lang="en" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Type what you hear…" value="${esc(g.input)}" />
+              <button type="button" class="round-btn sm" data-action="g-mic" aria-label="Say it out loud">${I.mic}</button>
             </div>
-            <button class="btn btn-white btn-block" type="submit">Comprobar</button>
+            <button class="btn btn-white btn-block" type="submit">Check</button>
           </form>`
     }`;
 }
