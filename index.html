@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CultureFluent</title>
+    <meta name="description" content="Inglés con cultura: una cápsula diaria de historia, arte, cine y música, minijuegos y repaso, a tu nivel." />
+    <meta name="theme-color" content="#0A0A0D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CultureFluent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <!-- Identidad «Digital ácido»: Unbounded, Space Grotesk y JetBrains Mono. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/acid.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="navbar" id="topbar"></header>
+      <main id="main" class="main" tabindex="-1"></main>
+      <div id="actionbar" class="actionbar" hidden></div>
+      <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
+    </div>
+    <div id="game-root"></div>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-backdrop" data-action="close-sheet"></div>
+      <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div id="sheet-body"></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <p class="noscript">CultureFluent necesita JavaScript activado.</p>
+    </noscript>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+﻿# Nunca subas claves ni respaldos personales
+*.env
+culturefluent-respaldo-*.json
+.DS_Store
+Thumbs.db
